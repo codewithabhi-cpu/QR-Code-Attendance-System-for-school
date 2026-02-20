@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+</head>
+
+
+<body>
+
+    <!-- ===== LOGIN OVERLAY ===== -->
+<div id="authOverlay" class="auth-overlay"></div>
+
+<div id="authBox" class="auth-box">
+    <h2>Login / Register</h2>
+
+    <input type="text" id="authUser" placeholder="Username">
+    <input type="password" id="authPass" placeholder="Password">
+
+    <p id="authMsg" class="auth-msg"></p>
+
+    <div class="auth-buttons">
+        <button onclick="login()">Login</button>
+        <button onclick="register()">Register</button>
+    </div>
+</div>
+
+
+    <!-- ===== TOP BAR ===== -->
+    <header class="topbar">
+        <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+        <h2> ABHI QR Code Attendance System</h2>
+         <button class="login-btn" id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+
+    </header>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar" id="sidebar">
+        <button onclick="showSection('teacher')">👨‍🏫 Teacher</button>
+        <button onclick="showSection('student')">🎓 Student</button>
+        <button onclick="showSection('contact')">📞 Contact</button>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+        <!-- TEACHER SECTION -->
+
+<!-- <section id="teacher" class="section active">
+    <h2>Teacher - Take Attendance</h2>
+    <input type="text" id="tName" placeholder="Enter Name">
+    <input type="text" id="tRoll" placeholder="Enter Roll Number">
+    <input type="text" id="tClass" placeholder="Enter Class">
+    <button onclick="generateQR()">Generate QR</button>
+
+    <div class="card" id="qrDisplayContainer" style="display:none; margin-top: 20px;">
+        <h2>Generated QR</h2>
+        <div id="qrcode"></div>
+        <button id="downloadQrBtn" class="download-btn" onclick="downloadQR()">Download QR</button>
+    </div>
+
+    <div class="card scanner">
+        <h2>Scan QR (Attendance)</h2>
+        <div id="reader" style="width: 300px;"></div>
+    </div>
+</section>
+
+<section id="student" class="section">
+    <h2>Student Details List</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Roll</th>
+                <th>Class</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentTableBody">
+            </tbody>
+    </table>
+</section> -->
+
+<section id="teacher" class="section active">
+    <h2>Teacher - Take Attendance subject wise </h2>
+    
+    <div style="display: flex; gap: 10px;">
+        <select id="subjectInput" class="classic-input" style="flex: 1;">
+            <option value="" disabled selected>Select Subject</option>
+            <option value="Android Programming">Android Programming</option>
+            <option value="PHP Programming">PHP Programming</option>
+            <option value="Personailty and carrer skills">Personailty and carrer skills</option>
+        </select>
+        
+        <input type="text" id="classInput" placeholder="Enter Class (e.g. 10th A)" class="classic-input" style="flex: 1;">
+    </div>
+
+    <input type="text" id="nameInput" placeholder="Enter Student Name">
+    <input type="text" id="rollInput" placeholder="Enter Roll Number">
+    
+    <button onclick="generateQR()">Generate QR</button>
+
+    <div class="card" id="qrDisplayContainer" style="display:none; text-align: center;">
+        <div id="qrcode" style="margin: 20px auto; border: 5px solid white; display: inline-block;"></div>
+        <button id="downloadQrBtn" class="btn-download">Download QR for Class</button>
+    </div>
+
+    <div class="card scanner">
+    <h3>Mark Attendance</h3>
+    
+    <div class="scan-method">
+        <label>Option 1: Upload QR Image</label>
+        <input type="file" id="qrInputFile" accept="image/*" class="file-input">
+    </div>
+
+    <hr>
+
+    <div class="scan-method">
+        <label>Option 2: Live Scan</label>
+        <div id="reader" style="width: 100%; border-radius: 8px; overflow: hidden;"></div>
+        <div class="camera-controls">
+            <button onclick="startLiveScan()" id="startBtn">Open Camera</button>
+            <button onclick="stopLiveScan()" id="stopBtn" style="display:none; background: var(--danger);">Stop Camera</button>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="student" class="section">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h2>Student Attendance List</h2>
+        <button onclick="exportTableToCSV()" style="width: auto; background: #2e7d32;">Export to Excel</button>
+    </div>
+    <div class="table-wrapper">
+        <table id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Class</th>
+                    <th>Subject</th>
+                    <th>Name</th>
+                    <th>Roll</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+        <div class="contact-card">
+            <div class="profile">
+                <img src="abhi2_png.jpg" alt="Abhishek Shah">
+                <h2>Abhishek Shah</h2>
+                <p class="role">STUDENT OF TYBCA</p>
+            </div>
+
+            <div class="contact-details">
+                <p><strong>Email:</strong> abhishekshah8446@gmail.com</p>
+                <p><strong>Phone No:</strong> 8446012189</p>
+                <p><strong>College:</strong> SHREE GPM DEGREE COLLEGE</p>
+            </div>
+        </div>
+
+       <div class="contact-form">
+    <h3>Send Me a Message</h3>
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="number" id="number" placeholder="phone number" required>
+        <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+
+        <div class="button-group">
+            <button type="button" onclick="sendWhatsApp()">Send to WhatsApp</button>
+            <button type="button" onclick="sendSMS()">Send SMS</button>
+        </div>
+    </form>
+</div>
+
+    </section>
+
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,905 @@
+/* ================= LOCK EFFECT ================= */
+body.locked .main-content,
+body.locked .sidebar,
+body.locked .topbar {
+    filter: blur(6px);
+    pointer-events: none;
+    user-select: none;
+    transition: 0.3s ease;
+}
+
+/* ================= OVERLAY ================= */
+.auth-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(70, 76, 91, 0.85),
+        rgba(51, 58, 69, 0.9)
+    );
+    backdrop-filter: blur(4px);
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: none;
+}
+
+/* ================= LOGIN BOX ================= */
+.auth-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 360px;
+    padding: 35px;
+    border-radius: 12px;
+
+    background: #b1d8de;
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.25),
+        0 5px 15px rgba(0, 0, 0, 0.1);
+
+    text-align: center;
+    z-index: 1001;
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* ================= TITLE ================= */
+.auth-box h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #1e293b;
+    letter-spacing: 0.5px;
+}
+
+/* ================= INPUT FIELDS ================= */
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.auth-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    outline: none;
+}
+
+/* ================= BUTTON CONTAINER ================= */
+.auth-buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ================= BUTTON STYLE ================= */
+.auth-buttons button {
+    flex: 1;
+    margin: 5px;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Login Button */
+.auth-buttons button:first-child {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+}
+
+.auth-buttons button:first-child:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.4);
+}
+
+/* Register Button */
+.auth-buttons button:last-child {
+    background: #65d367;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+
+.auth-buttons button:last-child:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* ================= MESSAGE ================= */
+.auth-msg {
+    height: 22px;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ================= LOGOUT BUTTON ================= */
+.login-btn {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+    padding: 8px 16px;
+    color: rgb(232, 228, 228);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(220, 38, 38, 0.4);
+}
+
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BODY */
+body{
+    background:#f4f6f9;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:60px;
+    background:#1e1e2f;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+    z-index:1000;
+}
+
+.menu-toggle{
+    font-size:22px;
+    cursor:pointer;
+}
+
+.login-btn {
+    padding: 8px 15px;
+    background: #ff9800;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+/* Hover Effect */
+.login-btn:hover {
+    background: #e68900;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
+}
+
+
+
+/* ================= SIDEBAR ================= */
+
+/* ============================= */
+/* SIDEBAR MODERN CLASSIC UI */
+/* ============================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e1f2f, #27293d);
+    box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+    transition: all 0.4s ease;
+    padding-top: 70px;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+/* Sidebar Header */
+.sidebar::before {
+    content: "Menu";
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+/* Sidebar Buttons */
+.sidebar button {
+    width: 100%;
+    padding: 15px 25px;
+    border: none;
+    background: transparent;
+    color: #dcdcdc;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar button:hover {
+    background: rgba(255,255,255,0.05);
+    border-left: 4px solid #4cafef;
+    color: #ffffff;
+    padding-left: 30px;
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 22px;
+    cursor: pointer;
+    color: white;
+}
+
+/* ============================= */
+/* OVERLAY (Mobile Background Blur) */
+/* ============================= */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 900;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================= */
+/* RESPONSIVE DESIGN */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 220px;
+        left: -220px;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.main-content{
+    margin-top:60px;
+    padding:30px;
+    transition:0.3s;
+}
+
+.main-content.shift{
+    margin-left:240px;
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+/* ================= CARD DESIGN ================= */
+
+.section h2{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.section input{
+    width:100%;
+    max-width:400px;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.section button{
+    padding:10px 18px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* ================= TABLE ================= */
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+    background:white;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+th{
+    background:#1e1e2f;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+}
+
+/* ================= CONTACT ================= */
+
+/* ============================= */
+/* CONTACT SECTION - LIVE OFFICE */
+/* ============================= */
+
+.contact-card {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 30px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    transition: 0.3s ease;
+}
+
+/* Hover Lift Effect */
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+/* Profile Section */
+.profile {
+    text-align: center;
+}
+
+.profile img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff9800;
+    margin-bottom: 15px;
+}
+
+.profile h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #27293d;
+}
+
+.profile .role {
+    font-size: 14px;
+    color: #777;
+    margin-top: 5px;
+}
+
+/* Contact Details */
+.contact-details {
+    flex: 1;
+}
+
+.contact-details p {
+    margin: 12px 0;
+    font-size: 15px;
+    color: #444;
+}
+
+.contact-details strong {
+    color: #27293d;
+}
+
+/* ============================= */
+/* RESPONSIVE DESIGN */
+/* ============================= */
+
+@media (max-width: 768px) {
+    .contact-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .contact-details {
+        text-align: center;
+    }
+
+    .profile img {
+        width: 110px;
+        height: 110px;
+    }
+}
+
+.contact-form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: auto;
+}
+
+.contact-form h3 {
+    margin-bottom: 20px;
+    color: #27293d;
+    text-align: center;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #ff9800;
+    outline: none;
+    box-shadow: 0 0 8px rgba(255,152,0,0.3);
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+}
+.contact-form:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+.button-group button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.button-group button:first-child {
+    background: #25D366;
+    color: white;
+}
+
+.button-group button:last-child {
+    background: #ff9800;
+    color: white;
+}
+
+.button-group button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .button-group {
+        flex-direction: column;
+    }
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:200px;
+    }
+
+    .main-content.shift{
+        margin-left:0;
+    }
+
+    table{
+        font-size:14px;
+    }
+
+    .section input{
+        max-width:100%;
+    }
+}
+
+/* ===== CARD DESIGN ===== */
+.card {
+    background: #ffffff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Inputs */
+.card input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.card button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #007bff;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #0056b3;
+}
+/* QR DISPLAY */
+#qrcode {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* USER INFO */
+#userInfo {
+    text-align: center;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+/* BUTTON STYLE */
+#downloadQrBtn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: block;
+    margin: 10px auto 0 auto;
+}
+
+#downloadQrBtn:hover {
+    background: #2980b9;
+}
+
+/* SCANNER AREA */
+.scanner {
+    text-align: center;
+}
+
+#reader {
+    width: 100%;
+    max-width: 350px;
+    margin: auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+    .card {
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    #reader {
+        max-width: 100%;
+    }
+
+    #downloadQrBtn {
+        width: 100%;
+    }
+
+}
+
+/* ================= DOWNLOAD QR BUTTON ================= */
+.download-btn {
+    margin-top: 12px;
+    padding: 6px 14px;
+    font-size: 6px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: #fff;
+
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+/* Hover Effect */
+.download-btn:hover {
+    background: linear-gradient(135deg, #1e40af, #1e3a8a);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+}
+
+/* Active (Click) Effect */
+.download-btn:active {
+    transform: translateY(0px);
+    box-shadow: none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .download-btn {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .download-btn {
+        width: 100%;
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+
+
+.scanner {
+    text-align: center;
+}
+
+.scan-method {
+    padding: 15px 0;
+}
+
+.scan-method label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.camera-controls {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+#reader {
+    background: #000;
+    /* This ensures the camera view looks like a professional scanner */
+    border: 2px solid var(--primary);
+    margin: 0 auto;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 20px 0;
+}
+
+#startBtn {
+    background: var(--accent);
+    width: auto;
+    padding: 10px 25px;
+}
+/* Modern Classic Variables */
+:root {
+    --primary: #2c3e50;
+    --accent: #3498db;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --bg: #f4f7f6;
+    --white: #ffffff;
+    --text: #333;
+    --shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Section Containers */
+.section {
+    max-width: 1000px;
+    margin: 0 auto 30px auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+h2 {
+    color:goldenrod ;
+    font-size: 1.5rem;
+    margin-top: 0;
+    border-bottom: 2px solid #eeeaea;
+    padding-bottom: 10px;
+}
+
+/* Better Input Styling */
+input[type="text"], select {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #dcdde1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Professional Table Design */
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 25px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    min-width: 600px;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: var(--primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 15px;
+    border-bottom: 2px solid #eee;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #f1f1f1;
+    vertical-align: middle;
+}
+
+tr:hover {
+    background-color: #fcfcfc;
+}
+
+/* Highlighted Column for Subject/Class */
+td strong {
+    color: var(--accent);
+    background: #ebf5fb;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* Large Classic Download Button */
+#downloadQrBtn {
+    background: linear-gradient(135deg, var(--success), #219150);
+    color: white;
+    padding: 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#downloadQrBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(39, 174, 96, 0.3);
+}
+
+/* Action Button */
+.delete-btn {
+    background: #fff;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.delete-btn:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 600px) {
+    .section {
+        padding: 15px;
+    }
+    
+    td, th {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}
